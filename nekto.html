@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Voice Lobby - Auto Cleanup</title>
+    <script src="https://cdn.jsdelivr.net/npm/gun/gun.js"></script>
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <style>
+        body { margin: 0; background: #0c0c0c; color: #eee; font-family: sans-serif; display: flex; height: 100vh; }
+        .side { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+        .divider { width: 2px; background: #222; height: 70%; align-self: center; position: relative; }
+        .divider::after { content: 'OR'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #0c0c0c; padding: 10px; color: #444; font-size: 12px; }
+        .card { background: #161616; padding: 30px; border-radius: 24px; border: 1px solid #222; width: 340px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.7); }
+        h2 { margin-top: 0; color: #007bff; letter-spacing: 1px; }
+        .server-list { width: 100%; max-height: 400px; overflow-y: auto; margin-top: 20px; }
+        .server-item { background: #1e1e1e; margin-bottom: 12px; padding: 16px; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #333; }
+        button { cursor: pointer; border: none; border-radius: 10px; font-weight: bold; transition: 0.2s; }
+        .btn-create { background: #007bff; color: white; padding: 14px; width: 100%; font-size: 16px; }
+        .btn-join { background: #28a745; color: white; padding: 10px 18px; }
+        .btn-mute { background: #222; color: #666; padding: 12px; margin-top: 15px; width: 100%; border: 1px solid #333; }
+        .active-mute { background: #ff3b30 !important; color: white; border: none; }
+        #my-status { margin-top: 15px; font-size: 13px; color: #555; }
+        .online-count { font-size: 12px; color: #007bff; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="side">
+        <div class="card">
+            <h2>ВЫ</h2>
+            <div class="online-count" id="peer-id-display">Ожидание...</div>
+            <button id="createBtn" class="btn-create">СОЗДАТЬ СЕРВЕР</button>
+            <button id="muteBtn" class="btn-mute">ВЫКЛЮЧИТЬ МИКРО</button>
+            <div id="my-status">Настройте микрофон</div>
+        </div>
+    </div>
+    <div class="divider"></div>
+    <div class="side">
+        <div class="card" style="width: 420px;">
+            <h2>ЛОББИ</h2>
+            <div id="serverList" class="server-list">
+                <div style="color: #444; margin-top: 20px;">Поиск комнат...</div>
+            </div>
+        </div>
+    </div>
+    <audio id="remoteAudio" autoplay></audio>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Voice Lobby - Auto Cleanup</title>
+    <script src="https://cdn.jsdelivr.net/npm/gun/gun.js"></script>
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <style>
+        body { margin: 0; background: #0c0c0c; color: #eee; font-family: sans-serif; display: flex; height: 100vh; }
+        .side { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+        .divider { width: 2px; background: #222; height: 70%; align-self: center; position: relative; }
+        .divider::after { content: 'OR'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #0c0c0c; padding: 10px; color: #444; font-size: 12px; }
+        .card { background: #161616; padding: 30px; border-radius: 24px; border: 1px solid #222; width: 340px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.7); }
+        h2 { margin-top: 0; color: #007bff; letter-spacing: 1px; }
+        .server-list { width: 100%; max-height: 400px; overflow-y: auto; margin-top: 20px; }
+        .server-item { background: #1e1e1e; margin-bottom: 12px; padding: 16px; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #333; }
+        button { cursor: pointer; border: none; border-radius: 10px; font-weight: bold; transition: 0.2s; }
+        .btn-create { background: #007bff; color: white; padding: 14px; width: 100%; font-size: 16px; }
+        .btn-join { background: #28a745; color: white; padding: 10px 18px; }
+        .btn-mute { background: #222; color: #666; padding: 12px; margin-top: 15px; width: 100%; border: 1px solid #333; }
+        .active-mute { background: #ff3b30 !important; color: white; border: none; }
+        #my-status { margin-top: 15px; font-size: 13px; color: #555; }
+        .online-count { font-size: 12px; color: #007bff; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="side">
+        <div class="card">
+            <h2>ВЫ</h2>
+            <div class="online-count" id="peer-id-display">Ожидание...</div>
+            <button id="createBtn" class="btn-create">СОЗДАТЬ СЕРВЕР</button>
+            <button id="muteBtn" class="btn-mute">ВЫКЛЮЧИТЬ МИКРО</button>
+            <div id="my-status">Настройте микрофон</div>
+        </div>
+    </div>
+    <div class="divider"></div>
+    <div class="side">
+        <div class="card" style="width: 420px;">
+            <h2>ЛОББИ</h2>
+            <div id="serverList" class="server-list">
+                <div style="color: #444; margin-top: 20px;">Поиск комнат...</div>
+            </div>
+        </div>
+    </div>
+    <audio id="remoteAudio" autoplay></audio>
+
+
+
